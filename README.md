@@ -1,10 +1,8 @@
 # segmentfault
 
-A command line for segmentfault.
+Browse questions from the [SegmentFault](https://segmentfault.com) Q&A community from the command line.
 
-`segmentfault` is a single pure-Go binary. It speaks to segmentfault over plain
-HTTPS, shapes the responses into clean records, and pipes into the rest of your
-tools. No API key, nothing to run alongside it.
+`segmentfault` is a single pure-Go binary. No API key required.
 
 ## Install
 
@@ -12,8 +10,7 @@ tools. No API key, nothing to run alongside it.
 go install github.com/tamnd/segmentfault-cli/cmd/segmentfault@latest
 ```
 
-Or grab a prebuilt binary from the [releases](https://github.com/tamnd/segmentfault-cli/releases), or run
-the container image:
+Or grab a prebuilt binary from the [releases](https://github.com/tamnd/segmentfault-cli/releases), or run the container image:
 
 ```bash
 docker run --rm ghcr.io/tamnd/segmentfault:latest --help
@@ -22,41 +19,47 @@ docker run --rm ghcr.io/tamnd/segmentfault:latest --help
 ## Usage
 
 ```bash
-segmentfault --help
-segmentfault version
+# List newest questions
+segmentfault questions
+
+# List questions sorted by votes, 2 pages (~60 questions)
+segmentfault questions --sort votes --pages 2
+
+# Table output with limit
+segmentfault questions -n 10 -o table
+
+# Output formats
+segmentfault questions -o json
+segmentfault questions -o csv -n 50
+segmentfault questions -o jsonl
 ```
 
-This is a fresh scaffold. The command tree starts with `version`; build out the
-real commands in `cli/` on top of the `segmentfault` library package.
+## Commands
 
-## Development
+| Command | Description |
+|---------|-------------|
+| `questions` | List questions from SegmentFault |
+| `version` | Show version information |
+
+## Questions flags
 
 ```
-cmd/segmentfault/   thin main, wires cli.Root into fang
-cli/                 the cobra command tree
-segmentfault/                the library: HTTP client and data models
-docs/                tago documentation site
+-s, --sort string    sort order: newest|votes|unanswered (default "newest")
+-p, --pages int      number of pages to fetch (~30 items per page) (default 1)
 ```
 
-```bash
-make build      # ./bin/segmentfault
-make test       # go test ./...
-make vet        # go vet ./...
+## Global flags
+
 ```
-
-## Releasing
-
-Push a version tag and GitHub Actions runs GoReleaser, which builds the
-archives, Linux packages, the multi-arch GHCR image, checksums, SBOMs, and a
-cosign signature:
-
-```bash
-git tag v0.1.0
-git push --tags
+-o, --output string    output format: table|json|jsonl|csv|tsv|url|raw (default "auto")
+-n, --limit int        limit number of records (0 = all on fetched pages)
+    --fields strings   comma-separated columns to include
+    --no-header        omit header row
+    --template string  Go text/template per record
+    --timeout duration per-request timeout (default 30s)
+    --delay duration   minimum spacing between requests
+    --retries int      retry attempts on 429/5xx (default 3)
 ```
-
-The Homebrew and Scoop steps self-disable until their tokens exist, so the first
-release works with no extra secrets.
 
 ## License
 
