@@ -1,0 +1,10 @@
+title       = "segmentfault"
+baseURL     = "https://segmentfault-cli.tamnd.com/"
+description = "A command line for segmentfault."
+contentDir  = "content"
+outputDir   = "public"
+theme       = "tago-doks"
+syntaxHighlight = "true"
+
+[params]
+github = "https://github.com/tamnd/segmentfault-cli"
