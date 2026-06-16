@@ -74,6 +74,10 @@ func Root() *cobra.Command {
 
 	root.AddCommand(
 		app.questionsCmd(),
+		app.articlesCmd(),
+		app.searchCmd(),
+		app.tagsCmd(),
+		app.userCmd(),
 		newVersionCmd(),
 	)
 	return root
